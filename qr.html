@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}QR Code · FilaZero{% endblock %}
+{% block content %}
+<div class="narrow center"><a class="back" href="{{ url_for('queue_detail',queue_id=queue.id) }}">← Voltar à fila</a><div class="eyebrow">ACESSO RÁPIDO</div><h1>QR Code da fila</h1><p class="muted">{{ queue.name }}</p>
+<section class="panel qr-panel"><img src="{{ url_for('static',filename='qrcodes/'+filename) }}" alt="QR Code para entrar na fila"><p>Peça ao cliente para apontar a câmera do celular para este código.</p><a class="btn primary full" href="{{ url_for('static',filename='qrcodes/'+filename) }}" download>Baixar QR Code</a><p class="tiny break">{{ join_url }}</p></section></div>
+{% endblock %}

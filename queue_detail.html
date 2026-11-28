@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ queue.name }} · FilaZero{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('admin') }}">← Voltar ao painel</a>
+<div class="dashboard-head"><div><div class="eyebrow">GERENCIAMENTO DE FILA</div><h1>{{ queue.name }}</h1><p class="muted">{{ queue.description }}</p></div><span class="role-pill">{{ waiting_count }} aguardando</span></div>
+<section class="call-panel panel"><div><div class="eyebrow">PRÓXIMA CHAMADA</div><h2>Organize o atendimento</h2><p class="muted">A próxima pessoa será selecionada pela ordem de chegada, respeitando prioridade registrada.</p></div><form method="post" action="{{ url_for('call_next',queue_id=queue.id) }}"><button class="btn primary call-btn">Chamar próximo <span>→</span></button></form></section>
+<div class="section-head"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Registros da fila</h2></div><a class="btn secondary small" href="{{ url_for('queue_qr',queue_id=queue.id) }}">Ver QR Code</a></div>
+<div class="table-wrap"><table><thead><tr><th>Protocolo</th><th>Cliente</th><th>Posição</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+{% for item in items %}{% set a=item.row %}<tr><td class="mono">{{ a.protocol }}</td><td>{{ a.customer_name }}</td><td>{% if a.status=='waiting' %}{{ item.position }}º{% else %}—{% endif %}</td><td><span class="status {{ a.status }}">{{ {'waiting':'Aguardando','called':'Chamado','completed':'Concluído','no_show':'Ausente','cancelled':'Cancelado'}[a.status] }}</span></td><td>
+{% if a.status in ['waiting','called'] %}
+<form method="post" action="{{ url_for('update_status',attendance_id=a.id) }}" class="action-row">
+{% if a.status=='called' %}<button name="status" value="completed" class="mini-action good">Concluir</button><button name="status" value="no_show" class="mini-action">Ausente</button>{% endif %}
+<button name="status" value="cancelled" class="mini-action danger">Cancelar</button>
+</form>{% else %}<span class="muted">—</span>{% endif %}
+</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Ainda não há pessoas nesta fila.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

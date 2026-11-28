@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}FilaZero · Início{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">ATENDIMENTO MAIS ORGANIZADO</div>
+  <h1>Chega de esperar<br><span class="blue">sem informação.</span></h1>
+  <p>Entre na fila pelo celular, acompanhe sua posição em tempo real e saiba quando chegar sua vez.</p>
+  <a class="btn primary" href="#filas">Encontrar uma fila <span>↗</span></a>
+  <div class="hero-orbit"><div class="orbit-card"><span class="pulse"></span> Fila digital ativa <strong>24/7</strong></div></div>
+</section>
+<section id="filas" class="section">
+  <div class="section-head"><div><div class="eyebrow">ACESSO RÁPIDO</div><h2>Filas disponíveis</h2></div><span class="muted">Escolha o atendimento</span></div>
+  <div class="cards">
+  {% for q in queues %}
+    <article class="card queue-card">
+      <div class="card-icon">⌁</div><span class="tag">ATIVA</span>
+      <h3>{{ q.name }}</h3><p>{{ q.description or "Entre na fila e acompanhe seu atendimento." }}</p>
+      <div class="card-bottom"><span class="muted">{{ q.waiting_count }} aguardando</span><a class="btn small primary" href="{{ url_for('join_queue', queue_id=q.id) }}">Entrar na fila</a></div>
+    </article>
+  {% else %}
+    <div class="empty">Nenhuma fila ativa no momento.</div>
+  {% endfor %}
+  </div>
+</section>
+<section class="info-strip"><div><strong>01</strong><span>Leia o QR Code</span></div><div><strong>02</strong><span>Receba seu protocolo</span></div><div><strong>03</strong><span>Acompanhe sua vez</span></div></section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Entrar na fila · FilaZero{% endblock %}
+{% block content %}
+<div class="narrow">
+<a class="back" href="{{ url_for('index') }}">← Voltar</a>
+<div class="eyebrow">ENTRADA DIGITAL</div><h1>{{ queue.name }}</h1>
+<p class="muted">{{ queue.establishment_name }} · {{ queue.description }}</p>
+<section class="panel">
+<div class="step-icon">⌁</div><h2>Entre na fila virtual</h2>
+<p>Informe seu nome para gerar um protocolo individual. Você poderá acompanhar sua posição nesta página.</p>
+<form method="post" class="form">
+<label>Nome para identificação<input name="customer_name" maxlength="80" placeholder="Como podemos chamar você?" required></label>
+<button class="btn primary full">Gerar meu protocolo <span>→</span></button>
+</form>
+<p class="tiny">Se precisar de ajuda, solicite a inclusão assistida a um atendente. Seus dados devem ser utilizados apenas para organizar este atendimento.</p>
+</section></div>
+{% endblock %}

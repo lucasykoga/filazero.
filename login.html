@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Acesso da equipe · FilaZero{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card">
+<div class="eyebrow">ÁREA RESTRITA</div><h1>Bem-vindo de volta.</h1><p class="muted">Acesse o painel de gerenciamento de filas.</p>
+<form method="post" class="form">
+<label>E-mail<input type="email" name="email" placeholder="voce@empresa.com" required></label>
+<label>Senha<input type="password" name="password" placeholder="Sua senha" required></label>
+<button class="btn primary full">Entrar no painel</button>
+</form>
+<div class="hint"><strong>Acesso inicial de demonstração</strong><br>admin@filazero.com<br>Senha: FilaZero@123<br><small>Altere a senha antes de qualquer uso real.</small></div>
+</section></div>
+{% endblock %}

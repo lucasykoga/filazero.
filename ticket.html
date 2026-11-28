@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Meu protocolo · FilaZero{% endblock %}
+{% block content %}
+<div class="narrow ticket-page">
+<div class="eyebrow">SEU ATENDIMENTO</div><h1>Você está na fila.</h1><p class="muted">{{ attendance.queue_name }} · {{ attendance.establishment_name }}</p>
+<section class="ticket panel" data-ticket="{{ attendance.protocol }}">
+<div class="ticket-label">PROTOCOLO</div><div class="protocol">{{ attendance.protocol }}</div>
+<div class="position-box"><span class="muted">Sua posição</span><strong id="position">{% if attendance.status == 'waiting' %}{{ position }}º{% else %}—{% endif %}</strong><span id="ahead" class="muted">{% if attendance.status == 'waiting' %}pessoas à sua frente: {{ position - 1 }}{% else %}Status: {{ attendance.status }}{% endif %}</span></div>
+<div class="status-line"><span class="pulse"></span><span id="status-text">Atualizando sua posição...</span></div>
+<div id="called-alert" class="called-alert hidden">É sua vez! Dirija-se ao local de atendimento indicado.</div>
+</section>
+<p class="tiny center">Mantenha esta página aberta para acompanhar as atualizações. A posição é atualizada automaticamente.</p>
+<a href="{{ url_for('index') }}" class="btn secondary full">Voltar ao início</a>
+</div>
+<script>window.FZ_TICKET = {{ attendance.protocol|tojson }};</script>
+{% endblock %}

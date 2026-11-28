@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Painel administrativo · FilaZero{% endblock %}
+{% block content %}
+<div class="dashboard-head"><div><div class="eyebrow">CENTRAL DE CONTROLE</div><h1>Painel administrativo</h1><p class="muted">Olá, {{ logged_user.name }}. Gerencie suas filas e atendimentos.</p></div><span class="role-pill">{{ logged_user.role }}</span></div>
+<div class="stats">
+<div class="stat"><span>Atendimentos hoje</span><strong>{{ total_today }}</strong><small>Registros realizados hoje</small></div>
+<div class="stat"><span>Concluídos hoje</span><strong>{{ completed }}</strong><small>Atendimentos finalizados</small></div>
+<div class="stat"><span>Filas cadastradas</span><strong>{{ queues|length }}</strong><small>Ativas, pausadas ou encerradas</small></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">OPERAÇÃO</div><h2>Suas filas</h2></div></div>
+<div class="cards">
+{% for q in queues %}
+<article class="card">
+<div class="card-top"><span class="card-icon">⌁</span><span class="tag {{ q.status }}">{{ q.status }}</span></div>
+<h3>{{ q.name }}</h3><p>{{ q.description or "Sem descrição" }}</p>
+<div class="queue-numbers"><div><strong>{{ q.waiting_count }}</strong><span>aguardando</span></div><div><strong>{{ q.called_count }}</strong><span>chamados</span></div></div>
+<div class="card-actions"><a class="btn primary small" href="{{ url_for('queue_detail',queue_id=q.id) }}">Gerenciar fila</a><a class="btn secondary small" href="{{ url_for('queue_qr',queue_id=q.id) }}">QR Code</a></div>
+<form method="post" action="{{ url_for('update_queue_status',queue_id=q.id) }}" class="status-form">
+<select name="status"><option value="active" {% if q.status=='active' %}selected{% endif %}>Ativa</option><option value="paused" {% if q.status=='paused' %}selected{% endif %}>Pausada</option><option value="closed" {% if q.status=='closed' %}selected{% endif %}>Encerrada</option></select><button class="text-action">Atualizar</button>
+</form>
+</article>
+{% else %}<div class="empty">Você ainda não criou filas.</div>{% endfor %}
+</div>
+{% if logged_user.role in ['admin','manager'] %}
+<section class="panel create-panel"><div><div class="eyebrow">NOVA OPERAÇÃO</div><h2>Criar uma fila</h2><p class="muted">Configure uma fila para um serviço ou setor.</p></div>
+<form method="post" action="{{ url_for('create_queue') }}" class="create-form"><input name="name" placeholder="Nome da fila" maxlength="80" required><input name="description" placeholder="Descrição do atendimento" maxlength="200"><button class="btn primary">+ Criar fila</button></form></section>
+{% endif %}
+{% endblock %}
