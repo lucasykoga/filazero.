@@ -340,6 +340,11 @@ def forbidden(_):
 def not_found(_):
     return render_template("error.html", code=404, message="A página ou registro solicitado não foi encontrado."), 404
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", host="127.0.0.1", port=5000)
+    app.run(
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000))
+    )
